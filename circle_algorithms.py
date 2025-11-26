@@ -1,5 +1,14 @@
-
 import matplotlib.pyplot as plt
+
+"""
+ Parameters:
+        xc (int): X-coordinate of the circle center  
+        yc (int): Y-coordinate of the circle center  
+        r (int): Circle radius  
+
+    Returns:
+        List of (x, y) points forming the circle
+"""
 
 #Bresenhams
 def draw_circle_bresenham(xc, yc, r):
@@ -9,7 +18,7 @@ def draw_circle_bresenham(xc, yc, r):
    points = []
 
    def plot_circle_points(xc, yc, x, y):
-       #8 symmetric points
+       # 8 symmetric points
        points.extend ( [ (xc + x, yc + y), (xc - x, yc + y),
                          (xc + x, yc - y), (xc - x, yc - y),
                          (xc + y, yc + x), (xc - y, yc + x),
@@ -28,17 +37,15 @@ def draw_circle_bresenham(xc, yc, r):
        plot_circle_points(xc, yc, x, y)
    return points
 
-
-
 #MidPoint
 def draw_circle_midpoint(xc, yc, r):
    x = 0
    y = r
-   d = 1 - r #initial d
+   d = 1 - r # initial d
    points = []
 
    def plot_circle_points(xc, yc, x, y):
-       #symmetric points
+       # 8 symmetric points
        points.extend ( [ (xc + x, yc + y), (xc - x, yc + y),
                          (xc + x, yc - y), (xc - x, yc - y),
                          (xc + y, yc + x), (xc - y, yc + x),
@@ -48,7 +55,7 @@ def draw_circle_midpoint(xc, yc, r):
    while x <= y:
        if d < 0:
            d += 2 * x + 3
-           print("d = ",d)
+           print("d = ",d)  
        else:
            d += 2 * (x - y) + 5
            y -= 1
@@ -56,10 +63,6 @@ def draw_circle_midpoint(xc, yc, r):
        x += 1
        plot_circle_points(xc, yc, x, y)
    return points
-
-
-
-
 
 
 choice = input(" 1- Bresenahms       2- Midpoint      ")
@@ -76,9 +79,8 @@ elif (choice == "2"):
 
 else:
     print("Please pick 1 or 2:      ")
-    exit()  ###make it a loop later
+    exit()  ### make it a loop 
     
-
 
 # drawing the circle visually
 # Extract for plot
@@ -94,3 +96,4 @@ plt.ylabel("Y")
 
 
 plt.show()
+
